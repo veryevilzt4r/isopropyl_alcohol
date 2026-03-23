@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <h2>Order Form</h2> 
+    
+    <form onsubmit="return printReceipt()"> <!-- on submit makes the function run when the submit button is clicked -->
+        <label for="naem">Full Name:</label> <!-- input full name here -->
+        <input type="text" id="naem"> <br>
+
+        <label for="gns">Grade & Section:</label> <!-- input grade and section heree . .. the value part is like the default value so FaS know what to put -->
+        <input type="text" id="gns" value="N/A ( for F&S )"> <br><br>
+
+        <label for="order">Food:</label> 
+        <select id="order"> <!-- dropdown box for picking what meal they want -->
+            <option value="Chicken Meal (PHP 75)">Chicken Meal (PHP 75)</option> 
+            <option value="Pork Meal (PHP 85)">Pork Meal (PHP 85)</option>
+            <option value="Beef Meal (PHP 105)">Beef Meal (PHP 105)</option>
+        </select> <br>
+
+        <label for="qty">Quantity (Max of 5):</label> <!-- choose from values 1 to 5 -->
+        <input type="number" id="qty" min="1" max="5"> <br><br>
+        
+        <label for="ctype">Customer Type</label> <!-- another drop down box to select from if youre student or FaS -->
+        <select id="ctype">
+            <option value="sdnt">Student</option>
+            <option value="fas">Faculty/Staff</option>
+        </select> <br><br>
+
+        <input type="submit" value="Place Order"> <!-- submit button -->
+
+    </form>
+
+    <h2>ORDER SUMMARY</h2>
+    <p id="box"></p> <!-- paragraph here to output the order summary/receipt -->
+
+    <script>
+        function printReceipt() {
+            var nam = document.getElementById("naem").value;    // getting values from the html .. gulp
+            var grasec = document.getElementById("gns").value;
+            var ordr = document.getElementById("order").value;
+            var qti = document.getElementById("qty").value;
+            var custype = document.getElementById("ctype").value;
+
+            function calculateSubtotal(order, qty) {  // function to calculate price ( with no discount )
+                switch(order) {
+                    case "Chicken Meal (PHP 75)": // if chicken meal was selected from the dropdown box
+                        return 75 * qty;  // multiply with qty for subtotal ..
+                        break;
+                    case "Pork Meal (PHP 85)": // if pork meal was selected from the dropdown box
+                        return 85 * qty;
+                        break;
+                    case "Beef Meal (PHP 85)": // if beef meal was selected from the dropdown box
+                        return 105 * qty;
+                        break;
+                    default:
+                        return "Item not found :(("; // default for if none of the above
+                }
+            }
+
+            function calculateDiscount(subtotal, ctype) {
+                if (ctype === "sdnt") { // 20% discount for student
+                    return subtotal * 0.2;
+                }
+                else {
+                    return 0; // no discount for nonstudent .. .
+                }
+            }
+
+            //function calls here
+            let subtotal = calculateSubtotal(ordr, qti);
+            let discount = calculateDiscount(subtotal, custype)
+            let total = subtotal - discount; // getting total ( subtracting discount )
+
+            document.getElementById("box").innerHTML = "Name: " + nam +  // outputting everything ..
+            "<br>" + "Grade & Section: " + grasec +
+            "<br>" + "Order: " + ordr + 
+            "<br>" + "Quantity: " + qti +
+            "<br>" + "Subtotal: PHP " + subtotal +
+            "<br>" + "Discount: PHP " + discount +
+            "<br>" + "Total: PHP " + total;
+            return false; //  why wont my comments work // oh cause its html and java ok ..
+        }
+    </script>
+</body>
+</html>
